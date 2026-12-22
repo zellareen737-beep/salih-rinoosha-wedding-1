@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammed Salih & Rinoosha — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #050505;
+      --card-white: #fbfaf8;
+      --text-dark: #141414;
+      --text-muted: #5a5650;
+      --accent-black: #0d0d0d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: var(--bg-black);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse at 20% 15%, rgba(255,255,255,0.08) 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 45%, rgba(255,255,255,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 30% 85%, rgba(255,255,255,0.07) 0%, transparent 45%),
+        linear-gradient(135deg, #000000 0%, #141414 25%, #020202 50%, #1a1a1a 75%, #000000 100%);
+      background-attachment: fixed;
+    }
+
+    /* ================= SCREEN 1: OPENING MODAL ================= */
+    #opening-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at center, rgba(40,40,40,0.45) 0%, rgba(5,5,5,0.96) 75%);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #opening-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .opening-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 44px 28px 40px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+      overflow: hidden;
+    }
+
+    .heart-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #2a2a2a, #050505);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.28);
+    }
+
+    .opening-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: #111;
+    }
+
+    .opening-amp {
+      font-family: 'Alex Brush', cursive;
+      font-size: 26px;
+      display: block;
+      margin: 2px 0;
+      color: #333;
+    }
+
+    .divider-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .divider-line span {
+      height: 1px;
+      width: 38px;
+      background: #cfcac3;
+    }
+
+    .opening-date {
+      font-size: 19px;
+      font-weight: 500;
+      color: #222;
+      margin-bottom: 14px;
+    }
+
+    .opening-invite {
+      font-style: italic;
+      font-size: 20px;
+      color: #3a3733;
+      margin-bottom: 24px;
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, #2a2a2a 0%, #050505 55%, #1c1c1c 100%);
+      color: #ffffff;
+      border: none;
+      padding: 13px 44px;
+      border-radius: 999px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease;
+    }
+    .btn-open:active {
+      transform: scale(0.96);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .page-wrapper {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 36px 16px 70px;
+    }
+
+    /* ================= SCREEN 2: SAVE THE DATE & ENVELOPE ================= */
+    .hero-section {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 42px;
+    }
+
+    .save-the-date {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 34px;
+      color: #f3f1ed;
+    }
+
+    .envelope-container {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      margin: 0 auto 24px;
+    }
+
+    .polaroid-frame {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: 215px;
+      height: 245px;
+      background: #ffffff;
+      padding: 8px 8px 26px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.65);
+      transform: translateX(-44%) rotate(11deg);
+      z-index: 2;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08);
+      display: block;
+    }
+
+    .envelope-front {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 185px;
+      background: linear-gradient(180deg, #f8f6f2 0%, #eae6df 100%);
+      border-radius: 4px 4px 10px 10px;
+      z-index: 3;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.7);
+      overflow: hidden;
+      border: 2px solid #fff;
+    }
+
+    .envelope-front::before,
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid rgba(180, 174, 165, 0.45);
+      pointer-events: none;
+    }
+    .envelope-front::before {
+      clip-path: polygon(0 0, 50% 58%, 0 100%);
+      background: rgba(255,255,255,0.45);
+    }
+    .envelope-front::after {
+      clip-path: polygon(100% 0, 50% 58%, 100% 100%);
+      background: rgba(240,236,230,0.55);
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 31px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.25;
+      color: #f8f6f2;
+    }
+
+    /* ================= SOFT WHITE LACE CARD FRAME ================= */
+    .lace-card-outer {
+      position: relative;
+      margin: 0 auto 38px;
+      padding: 26px;
+      border-radius: 34px;
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(circle at 12px 12px, #ffffff 8px, #eae6e0 8.5px, transparent 9.5px),
+        radial-gradient(circle at 24px 12px, #f7f5f2 6px, transparent 7px),
+        radial-gradient(circle at 12px 24px, #f7f5f2 6px, transparent 7px);
+      background-size: 26px 26px;
+      box-shadow:
+        0 0 0 6px #ffffff,
+        0 0 0 10px rgba(255,255,255,0.45),
+        0 18px 40px rgba(0,0,0,0.85);
+    }
+
+    .lace-card-inner {
+      background: var(--card-white);
+      border-radius: 18px;
+      padding: 36px 22px 34px;
+      text-align: center;
+      box-shadow: inset 0 0 16px rgba(0,0,0,0.04);
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      color: #111;
+    }
+
+    /* ================= SCREEN 3: EVENT INFO ================= */
+    .parents-grid {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+    .parents-divider {
+      height: 58px;
+      background: #9f9a92;
+      width: 1px;
+    }
+    .parent-block {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #2b2926;
+    }
+    .parent-block strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111;
+    }
+    .parent-house {
+      font-size: 11px;
+      color: #6b665f;
+      margin-top: 2px;
+    }
+
+    .couple-display-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 500;
+      color: #111;
+      line-height: 1.15;
+    }
+    .role-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #6e6a63;
+      margin-top: 6px;
+    }
+    .info-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      margin: 10px 0;
+      color: #222;
+    }
+
+    /* ================= SCREEN 4: WEDDING CARD & CALENDAR ================= */
+    .sub-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      line-height: 1.45;
+      margin-bottom: 18px;
+      color: #111;
+    }
+
+    .date-grid {
+      display: inline-grid;
+      grid-template-columns: auto 1px auto;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .date-left {
+      text-align: center;
+    }
+    .date-time {
+      font-size: 15px;
+      font-weight: 600;
+      color: #4a4640;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+    .date-big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 0.9;
+      color: #0d0d0d;
+    }
+    .date-v-line {
+      width: 1px;
+      height: 62px;
+      background: #b5b0a8;
+    }
+    .date-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.25;
+    }
+    .date-day {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #4a4640;
+    }
+    .date-month {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      text-transform: uppercase;
+      color: #111;
+    }
+    .date-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: #111;
+    }
+
+    .countdown-label {
+      font-size: 15px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #6b665f;
+      margin-bottom: 8px;
+    }
+    .countdown-timer {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #2f2c28;
+      margin-bottom: 24px;
+    }
+
+    .calendar-box {
+      border: 1px solid #d5d1ca;
+      border-radius: 12px;
+      padding: 14px 12px 18px;
+      background: #ffffff;
+      margin-bottom: 22px;
+    }
+    .cal-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: 30px;
+      color: #111;
+      margin-bottom: 10px;
+    }
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      row-gap: 12px;
+      font-family: sans-serif;
+      font-size: 12px;
+      align-items: center;
+    }
+    .cal-weekdays {
+      font-weight: 600;
+      color: #222;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #dcd8d0;
+      margin-bottom: 10px;
+    }
+    .cal-days span {
+      color: #3d3b38;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+    }
+    .cal-heart {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 26px;
+    }
+    .cal-heart svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .cal-heart b {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: -2px;
+    }
+
+    .add-cal-link {
+      display: inline-block;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: #111;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    .btn-dark {
+      background: #080808;
+      color: #ffffff;
+      border: none;
+      padding: 13px 34px;
+      border-radius: 999px;
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.22);
+    }
+
+    /* ================= SCREEN 5: VENUE & MAP ================= */
+    .venue-section {
+      text-align: center;
+      color: #ffffff;
+      margin: 40px 0;
+    }
+    .venue-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1.4;
+      margin-bottom: 22px;
+    }
+    .map-card {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.65);
+      margin-bottom: 16px;
+    }
+    .map-card iframe {
+      width: 100%;
+      height: 250px;
+      border: 0;
+      display: block;
+    }
+    .directions-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #f3f1ed;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+    }
+
+    /* ================= SCREEN 6: GUESTBOOK ================= */
+    .guestbook-card {
+      background: var(--card-white);
+      border-radius: 16px;
+      padding: 32px 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.75);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .gb-input, .gb-textarea {
+      width: 100%;
+      border: 1px solid #4a4a4a;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      background: transparent;
+      color: #111;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .gb-textarea {
+      height: 82px;
+      resize: none;
+    }
+    .gb-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 24px;
+    }
+    .btn-send {
+      background: #080808;
+      color: #fff;
+      border: none;
+      padding: 10px 26px;
+      border-radius: 8px;
+      font-family: 'Playfair Display', serif;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .wish-item {
+      border: 1px solid #e2dfd9;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: left;
+      background: #ffffff;
+      margin-bottom: 12px;
+    }
+    .wish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .wish-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+    }
+    .wish-time {
+      font-family: sans-serif;
+      font-size: 10px;
+      color: #888;
+    }
+    .wish-text {
+      font-size: 16px;
+      line-height: 1.4;
+      color: #2b2926;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #e8e5df;
+      font-family: sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 10px 10px;
+    }
+
+    /* ================= FLOATING MUSIC BUTTON ================= */
+    .music-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 18px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #c6b7a2, #9b8c76);
+      border: 2px solid rgba(255,255,255,0.45);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 998;
+    }
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+    }
+    .eq-bar {
+      width: 3px;
+      background: #ffffff;
+      border-radius: 2px;
+      height: 6px;
+      transition: height 0.2s ease;
+    }
+    .music-fab.playing .eq-bar:nth-child(1) { animation: eq 0.6s infinite alternate; }
+    .music-fab.playing .eq-bar:nth-child(2) { animation: eq 0.45s infinite alternate 0.1s; }
+    .music-fab.playing .eq-bar:nth-child(3) { animation: eq 0.7s infinite alternate 0.2s; }
+    .music-fab.playing .eq-bar:nth-child(4) { animation: eq 0.5s infinite alternate 0.15s; }
+    @keyframes eq {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+
+    /* ================= RSVP MODAL ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10000;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px 22px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+    .modal-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+    .modal-close {
+      margin-top: 10px;
+      background: none;
+      border: none;
+      color: #666;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Audio: "I Wanna Be Yours" (upload as i-wanna-be-yours.mp3 in repo root) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="i-wanna-be-yours.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Music Button -->
+  <button class="music-fab" id="music-toggle" aria-label="Toggle music">
+    <div class="eq-bars">
+      <div class="eq-bar" style="height: 8px;"></div>
+      <div class="eq-bar" style="height: 14px;"></div>
+      <div class="eq-bar" style="height: 18px;"></div>
+      <div class="eq-bar" style="height: 10px;"></div>
+    </div>
+  </button>
+
+  <!-- ================= SCREEN 1: OPENING OVERLAY ================= -->
+  <div id="opening-screen">
+    <div class="opening-card">
+      <div class="heart-badge">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div class="opening-names">
+        Muhammed Salih
+        <span class="opening-amp">&amp;</span>
+        Rinoosha
+      </div>
+      <div class="divider-line"><span></span>•<span></span></div>
+      <div class="opening-date">January 3, 2027</div>
+      <div class="opening-invite">Cordially Invites</div>
+      <button class="btn-open" id="open-btn">Open</button>
+    </div>
+  </div>
+
+  <!-- ================= MAIN SCROLLABLE CONTENT ================= -->
+  <main class="page-wrapper">
+
+    <!-- SCREEN 2: SAVE THE DATE -->
+    <section class="hero-section">
+      <div class="save-the-date">SAVE THE DATE</div>
+      <div class="envelope-container">
+        <div class="polaroid-frame">
+          <img
+            src="WhatsApp%20Image%202026-11-28%20at%2011.29.01%20PM.jpg"
+            alt="Muhammed Salih & Rinoosha"
+            onerror="this.onerror=null; this.src='couple.jpg';"
+          />
+        </div>
+        <div class="envelope-front"></div>
+      </div>
+      <h1 class="hero-names">
+        MUHAMMED SALIH<br />
+        <span style="font-family: 'Alex Brush', cursive; font-size: 28px; text-transform: none; color: #9c9891;">&amp;</span>
+        RINOOSHA
+      </h1>
+    </section>
+
+    <!-- SCREEN 3: EVENT INFO CARD -->
+    <section class="lace-card-outer">
+      <div class="lace-card-inner">
+        <h2 class="card-heading">EVENT INFO</h2>
+        <div class="parents-grid">
+          <div class="parent-block">
+            Mr. &amp; Mrs.
+            <strong>Hussain koya</strong>
+            <strong>Sajida</strong>
+            <div class="parent-house">Peringadan</div>
+          </div>
+          <div class="parents-divider"></div>
+          <div class="parent-block">
+            Mr. &amp; Mrs.
+            <strong>Ashraf</strong>
+            <strong>Sajna</strong>
+            <div class="parent-house">Kulangaraveetil</div>
+          </div>
+        </div>
+
+        <div class="couple-display-name">Muhammed Salih</div>
+        <div class="role-label">GROOM</div>
+        <div class="info-amp">&amp;</div>
+        <div class="couple-display-name">Rinoosha</div>
+        <div class="role-label">BRIDE</div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: WEDDING CARD & CALENDAR -->
+    <section class="lace-card-outer">
+      <div class="lace-card-inner">
+        <h2 class="card-heading">WEDDING</h2>
+        <div class="sub-heading">
+          THE CELEBRATION WILL TAKE<br />PLACE AT:
+        </div>
+
+        <div class="date-grid">
+          <div class="date-left">
+            <div class="date-time">11:00</div>
+            <div class="date-big-num">03</div>
+          </div>
+          <div class="date-v-line"></div>
+          <div class="date-right">
+            <div class="date-day">SUNDAY</div>
+            <div class="date-month">JANUARY</div>
+            <div class="date-year">2027</div>
+          </div>
+        </div>
+
+        <div class="countdown-label">COUNTDOWN</div>
+        <div class="countdown-timer" id="countdown">Loading...</div>
+
+        <div class="calendar-box">
+          <div class="cal-title">January 2027</div>
+          <div class="cal-weekdays">
+            <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+          </div>
+          <div class="cal-days">
+            <span></span><span></span><span></span><span></span>
+            <span>1</span>
+            <span>2</span>
+            <span>
+              <div class="cal-heart">
+                <svg viewBox="0 0 24 24" fill="#0d0d0d">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <b>3</b>
+              </div>
+            </span>
+            <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+            <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
+            <span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span>
+            <span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+          </div>
+        </div>
+
+        <a class="add-cal-link" id="add-to-calendar">Add to Calendar</a><br />
+        <button class="btn-dark" id="rsvp-btn">CONFIRM ATTENDANCE</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: VENUE & MAP -->
+    <section class="venue-section">
+      <div class="venue-title">
+        VOLPE OCCATION CENTRE<br />AUDITORIUM
+      </div>
+      <div class="map-card">
+        <iframe
+          src="https://www.google.com/maps?q=VOLPE+Occasion+Centre+Kunnumpuram+Kerala&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <a class="directions-link" href="https://maps.google.com/?q=VOLPE+Occasion+Centre+Kunnumpuram+Kerala" target="_blank" rel="noopener">
+        ➤ Get directions
+      </a>
+    </section>
+
+    <!-- SCREEN 6: GUESTBOOK -->
+    <section class="guestbook-card">
+      <h2 class="card-heading">GUESTBOOK</h2>
+      <form id="guestbook-form">
+        <input class="gb-input" type="text" id="gb-name" placeholder="Enter your name*" required />
+        <textarea class="gb-textarea" id="gb-msg" placeholder="Enter your wishes*" required></textarea>
+        <div class="gb-actions">
+          <button type="submit" class="btn-send">SEND WISHES</button>
+        </div>
+      </form>
+
+      <div id="wishes-list">
+        <div class="wish-item">
+          <div class="wish-header">
+            <span class="wish-name">Ayisha Salvana</span>
+            <span class="wish-time">12/10/2026, 6:35:06 PM</span>
+          </div>
+          <div class="wish-text">
+            Awww! So happy for you dear! 🥺❤️ May Allah bless you both with endless happiness and barakah. Congratulations!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Your presence would be the greatest gift we could receive!
+    </footer>
+  </main>
+
+  <!-- RSVP Modal -->
+  <div class="modal-overlay" id="rsvp-modal">
+    <div class="modal-box">
+      <h3>Confirm Attendance</h3>
+      <form id="rsvp-form">
+        <input class="gb-input" type="text" id="rsvp-name" placeholder="Your Full Name*" required />
+        <input class="gb-input" type="number" id="rsvp-guests" placeholder="Number of Guests*" min="1" value="1" required />
+        <button type="submit" class="btn-dark" style="width: 100%; margin-top: 6px;">Confirm</button>
+      </form>
+      <button class="modal-close" id="rsvp-close">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    const openBtn = document.getElementById('open-btn');
+    const openingScreen = document.getElementById('opening-screen');
+
+    function playMusic() {
+      bgMusic.play().then(() => {
+        musicToggle.classList.add('playing');
+      }).catch(() => {});
+    }
+
+    openBtn.addEventListener('click', () => {
+      openingScreen.classList.add('hidden');
+      playMusic();
+    });
+
+    musicToggle.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        playMusic();
+      } else {
+        bgMusic.pause();
+        musicToggle.classList.remove('playing');
+      }
+    });
+
+    // Live Countdown to January 3, 2027 11:00 AM IST
+    const targetDate = new Date('2027-01-03T11:00:00+05:30').getTime();
+    const countdownEl = document.getElementById('countdown');
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        countdownEl.textContent = "Today is the Wedding Day!";
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+      countdownEl.textContent = `${days} days ${hours} hours ${mins} min ${secs} sec`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Add to Calendar (.ics download)
+    document.getElementById('add-to-calendar').addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Wedding Invitation//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270103T053000Z',
+        'DTEND:20270103T093000Z',
+        'SUMMARY:Muhammed Salih & Rinoosha Wedding',
+        'LOCATION:VOLPE Occasion Centre Auditorium, Kunnumpuram, Kerala',
+        'DESCRIPTION:Join us to celebrate the wedding of Muhammed Salih and Rinoosha!',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Muhammed-Salih-Rinoosha-Wedding.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // RSVP Modal
+    const rsvpModal = document.getElementById('rsvp-modal');
+    document.getElementById('rsvp-btn').addEventListener('click', () => rsvpModal.classList.add('active'));
+    document.getElementById('rsvp-close').addEventListener('click', () => rsvpModal.classList.remove('active'));
+    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you! Your attendance has been confirmed.');
+      rsvpModal.classList.remove('active');
+      e.target.reset();
+    });
+
+    // Guestbook
+    const gbForm = document.getElementById('guestbook-form');
+    const wishesList = document.getElementById('wishes-list');
+
+    gbForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('gb-name').value.trim();
+      const msg = document.getElementById('gb-msg').value.trim();
+      if (!name || !msg) return;
+      const now = new Date().toLocaleString();
+      const div = document.createElement('div');
+      div.className = 'wish-item';
+      div.innerHTML = `
+        <div class="wish-header">
+          <span class="wish-name">${name}</span>
+          <span class="wish-time">${now}</span>
+        </div>
+        <div class="wish-text">${msg}</div>
+      `;
+      wishesList.prepend(div);
+      gbForm.reset();
+    });
+  </script>
+</body>
+</html>
