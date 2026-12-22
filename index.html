@@ -187,6 +187,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       filter: grayscale(100%) contrast(1.08);
       display: block;
     }
@@ -689,7 +690,7 @@
 </head>
 <body>
 
-  <!-- Background Audio: "I Wanna Be Yours" (upload as i-wanna-be-yours.mp3 in repo root) -->
+  <!-- Background Audio: "I Wanna Be Yours" -->
   <audio id="bg-music" loop preload="auto">
     <source src="i-wanna-be-yours.mp3" type="audio/mpeg" />
   </audio>
@@ -733,9 +734,9 @@
       <div class="envelope-container">
         <div class="polaroid-frame">
           <img
-            src="WhatsApp%20Image%202026-11-28%20at%2011.29.01%20PM.jpg"
+            id="couple-photo"
+            src="WhatsApp%20Image%202026-11-28%20at%2011.29.01%20PM.jpeg"
             alt="Muhammed Salih & Rinoosha"
-            onerror="this.onerror=null; this.src='couple.jpg';"
           />
         </div>
         <div class="envelope-front"></div>
@@ -889,6 +890,22 @@
   </div>
 
   <script>
+    // Photo fallback chain for GitHub Pages
+    const photoEl = document.getElementById('couple-photo');
+    const photoCandidates = [
+      'WhatsApp%20Image%202026-11-28%20at%2011.29.01%20PM.jpeg',
+      'WhatsApp%20Image%202026-11-28%20at%2011.29.01%20PM.jpg',
+      'couple.jpeg',
+      'couple.jpg'
+    ];
+    let photoIdx = 0;
+    photoEl.addEventListener('error', () => {
+      photoIdx++;
+      if (photoIdx < photoCandidates.length) {
+        photoEl.src = photoCandidates[photoIdx];
+      }
+    });
+
     const bgMusic = document.getElementById('bg-music');
     const musicToggle = document.getElementById('music-toggle');
     const openBtn = document.getElementById('open-btn');
